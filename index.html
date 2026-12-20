@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Shahd Store | وجهتك الموثوقة للأناقة والذوق الرفيع - عبايات، فساتين، ثوب تطريز، كوزماتيك">
+  <meta name="theme-color" content="#b8965c">
+  <title>Shahd Store | للأناقة والذوق الرفيع</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #231c16;
+      --muted: #6e6257;
+      --gold: #b8965c;
+      --gold-dark: #94743e;
+      --border: #ebe2d5;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; font-family: "Cairo", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1140px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      min-height: 70px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f5efe3, #e6d7bd);
+      border: 2px solid var(--gold);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 20px; color: var(--gold-dark);
+    }
+    .brand-text strong { display: block; font-size: 16px; line-height: 1.2; }
+    .brand-text small { font-size: 11px; color: var(--muted); }
+
+    .cart-btn {
+      border: 1px solid var(--gold); background: var(--surface);
+      color: var(--ink); border-radius: 999px; padding: 8px 16px;
+      font-weight: 800; font-size: 13px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cart-count {
+      background: var(--gold); color: #fff; border-radius: 999px;
+      min-width: 22px; height: 22px; display: grid; place-items: center;
+      font-size: 11.5px; padding: 0 6px;
+    }
+
+    .hero { padding: 36px 0 28px; text-align: center; }
+    .hero-card {
+      background: linear-gradient(145deg, #2b221b 0%, #3e3127 55%, #5c4835 100%);
+      color: #fbf7f0;
+      border-radius: 26px;
+      padding: 40px 22px;
+      border: 1px solid rgba(184, 150, 92, 0.45);
+      box-shadow: 0 18px 36px rgba(35, 28, 22, 0.14);
+    }
+    .hero-pill {
+      display: inline-block; background: rgba(184, 150, 92, 0.22);
+      border: 1px solid rgba(184, 150, 92, 0.5);
+      color: #f3dfb8; padding: 4px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 12px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(24px, 4vw, 38px); font-weight: 900; }
+    .hero p { margin: 0 auto 20px; max-width: 600px; color: #e8ded0; font-size: 14.5px; }
+    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      border: 0; border-radius: 12px; padding: 11px 18px;
+      font-weight: 800; font-size: 13.5px; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: inherit; }
+
+    .filters {
+      display: flex; gap: 8px; overflow-x: auto; padding: 8px 0 18px;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex-shrink: 0; border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--ink); color: #f6e7c8; border-color: var(--ink); }
+
+    .section-title { font-size: 20px; font-weight: 900; margin: 10px 0 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
+    }
+    .product-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 6px 20px rgba(35, 28, 22, 0.04);
+    }
+    .product-img {
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(135deg, #efe6d8, #e0d0b6);
+      display: grid; place-items: center;
+      color: var(--gold-dark); font-size: 40px; font-weight: 900;
+      position: relative;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cat-tag {
+      position: absolute; top: 10px; right: 10px;
+      background: rgba(35, 28, 22, 0.78); color: #f6e7c8;
+      font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+    }
+    .product-body { padding: 14px; display: grid; gap: 10px; flex: 1; }
+    .product-body h3 { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .price { font-size: 16px; font-weight: 900; color: var(--gold-dark); }
+    .size-select {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; font-size: 12.5px; background: #fcfaf7; color: var(--ink);
+    }
+
+    .reviews { margin: 38px 0; }
+    .review-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
+    .review-card {
+      flex: 0 0 260px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+    }
+    .stars { color: #d4a03e; font-size: 14px; margin-bottom: 6px; }
+    .review-card p { margin: 0 0 8px; font-size: 13px; color: var(--ink); }
+    .review-card small { color: var(--muted); font-weight: 700; }
+
+    footer {
+      background: var(--ink); color: #e8ded0; padding: 28px 0; margin-top: 30px;
+      text-align: center; font-size: 13px;
+    }
+    .social-links { display: flex; justify-content: center; gap: 12px; margin: 12px 0; flex-wrap: wrap; }
+    .social-links a {
+      border: 1px solid rgba(184, 150, 92, 0.5); padding: 7px 14px; border-radius: 999px;
+      color: #f3dfb8; font-weight: 700; font-size: 12.5px;
+    }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.45);
+      z-index: 60; display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .cart-drawer {
+      position: fixed; top: 0; left: 0; height: 100%; width: min(390px, 92%);
+      background: var(--surface); z-index: 70; transform: translateX(-100%);
+      transition: transform .25s ease; display: flex; flex-direction: column;
+      box-shadow: 10px 0 30px rgba(0,0,0,0.18);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 16px; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .drawer-body { padding: 16px; flex: 1; overflow-y: auto; display: grid; gap: 10px; align-content: start; }
+    .cart-item {
+      border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .cart-item strong { display: block; font-size: 13.5px; }
+    .cart-item small { color: var(--muted); font-size: 12px; }
+    .remove-btn {
+      border: 0; background: #fff0f0; color: #c0392b; border-radius: 8px;
+      padding: 5px 9px; font-weight: 800; cursor: pointer;
+    }
+    .drawer-foot {
+      padding: 16px; border-top: 1px solid var(--border); display: grid; gap: 10px;
+      background: #fcfaf7;
+    }
+    .drawer-foot input {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; font-size: 13px; background: #fff;
+    }
+    .total-row { display: flex; justify-content: space-between; font-weight: 900; font-size: 16px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #f6e7c8; padding: 10px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .25s ease; z-index: 90;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#">
+      <div class="brand-logo">S</div>
+      <div class="brand-text">
+        <strong>Shahd Store</strong>
+        <small>غزة • خانيونس</small>
+      </div>
+    </a>
+    <button class="cart-btn" id="openCartBtn" type="button">
+      <span>السلة</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-card">
+      <span class="hero-pill">✨ خامات مختارة بعناية وتفاصيل تليق بك</span>
+      <h1>وجهتك الموثوقة للأناقة والذوق الرفيع</h1>
+      <p>تصفحي تشكيلتنا من العبايات، الفساتين، أثواب التطريز، وقسم الكوزماتيك، واطلبي مباشرة عبر دايركت إنستغرام أو واتساب بكل سهولة.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#productsSection">تصفحي التشكيلة</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/shahd_store70/" target="_blank" rel="noopener noreferrer">تابعينا على إنستغرام</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="productsSection">
+    <div class="filters" role="tablist">
+      <button class="filter-btn active" type="button" data-filter="الكل">الكل</button>
+      <button class="filter-btn" type="button" data-filter="عبايات">عبايات</button>
+      <button class="filter-btn" type="button" data-filter="فساتين">فساتين</button>
+      <button class="filter-btn" type="button" data-filter="ثوب تطريز">ثوب تطريز</button>
+      <button class="filter-btn" type="button" data-filter="كوزماتيك">كوزماتيك</button>
+    </div>
+
+    <h2 class="section-title">أحدث القطع</h2>
+    <div class="grid" id="productsGrid"></div>
+  </section>
+
+  <section class="reviews">
+    <h2 class="section-title">تفاعلكم وآراء زبوناتنا</h2>
+    <div class="review-row">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>الخامة أكثر من رائعة والتطريز مرتب جداً، نفس الصورة بالضبط والتوصيل سريع.</p>
+        <small>زبونة من خانيونس</small>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>تعامل راقي وذوق بالاختيار، كل مرة بطلب منهم بتفاجأ بجمال التغليف والجودة.</p>
+        <small>زبونة من غزة</small>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>منتجات الكوزماتيك أصلية وأسعارها مناسبة، أكيد مش آخر طلب.</p>
+        <small>زبونة من دير البلح</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Shahd Store • غزة – خانيونس</strong>
+    <div class="social-links">
+      <a href="https://www.instagram.com/shahd_store70/" target="_blank" rel="noopener noreferrer">Instagram: @shahd_store70</a>
+      <a href="#productsSection">للطلب دايركت أو واتساب</a>
+    </div>
+    <small style="color:#b8aa98;">© 2026 Shahd Store. جميع الحقوق محفوظة.</small>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="سلة المشتريات">
+  <div class="drawer-head">
+    <strong>سلة المشتريات</strong>
+    <button class="btn btn-outline" id="closeCartBtn" type="button" style="padding:5px 10px;">✕</button>
+  </div>
+  <div class="drawer-body" id="cartItems"></div>
+  <div class="drawer-foot">
+    <input type="text" id="customerName" placeholder="اسمك الكامل">
+    <input type="text" id="customerAddress" placeholder="العنوان (مثال: خانيونس - البلد)">
+    <div class="total-row">
+      <span>الإجمالي</span>
+      <span id="cartTotal">0 ₪</span>
+    </div>
+    <button class="btn btn-gold" id="orderIgBtn" type="button">نسخ الطلب وفتح إنستغرام دايركت</button>
+    <button class="btn btn-outline" id="orderWaBtn" type="button">إتمام الطلب عبر واتساب</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const WHATSAPP_NUMBER = "970590000000";
+  const INSTAGRAM_URL = "https://www.instagram.com/shahd_store70/";
+
+  const PRODUCTS = [
+    { id: 1, title: "عباية كريب فاخرة بأكمام مطرزة", category: "عبايات", price: 140, sizes: ["S", "M", "L", "XL"], image: "" },
+    { id: 2, title: "فستان سهرة ناعم بيج ذهبي", category: "فساتين", price: 185, sizes: ["S", "M", "L"], image: "" },
+    { id: 3, title: "ثوب تطريز فلسطيني عصري", category: "ثوب تطريز", price: 220, sizes: ["M", "L", "XL"], image: "" },
+    { id: 4, title: "طقم عناية بالبشرة متكامل", category: "كوزماتيك", price: 95, sizes: ["حجم قياسي"], image: "" },
+    { id: 5, title: "عباية شتوية أنيقة مع حزام", category: "عبايات", price: 165, sizes: ["S", "M", "L", "XL"], image: "" },
+    { id: 6, title: "فستان كاجوال يومي راقي", category: "فساتين", price: 120, sizes: ["S", "M", "L"], image: "" }
+  ];
+
+  let activeFilter = "الكل";
+  let cart = [];
+
+  const $ = s => document.querySelector(s);
+
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2800);
+  }
+
+  function renderProducts() {
+    const grid = $("#productsGrid");
+    const list = activeFilter === "الكل" ? PRODUCTS : PRODUCTS.filter(p => p.category === activeFilter);
+    grid.innerHTML = list.map(p => `
+      <article class="product-card">
+        <div class="product-img">
+          ${p.image ? `<img src="${p.image}" alt="${p.title}">` : `<span>S</span>`}
+          <span class="cat-tag">${p.category}</span>
+        </div>
+        <div class="product-body">
+          <h3>${p.title}</h3>
+          <div class="price">${p.price} ₪</div>
+          <select class="size-select" id="size-${p.id}">
+            ${p.sizes.map(s => `<option value="${s}">المقاس: ${s}</option>`).join("")}
+          </select>
+          <button class="btn btn-gold" type="button" onclick="addToCart(${p.id})">+ إضافة إلى السلة</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderCart() {
+    $("#cartCount").textContent = cart.reduce((sum, i) => sum + i.qty, 0);
+    const box = $("#cartItems");
+    if (!cart.length) {
+      box.innerHTML = `<p style="color:#6e6257;text-align:center;margin-top:30px;">السلة فارغة حالياً.</p>`;
+      $("#cartTotal").textContent = "0 ₪";
+      return;
+    }
+    let total = 0;
+    box.innerHTML = cart.map((item, idx) => {
+      total += item.price * item.qty;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong>${item.title}</strong>
+            <small>المقاس: ${item.size} • الكمية: ${item.qty} • ${item.price * item.qty} ₪</small>
+          </div>
+          <button class="remove-btn" type="button" onclick="removeFromCart(${idx})">حذف</button>
+        </div>
+      `;
+    }).join("");
+    $("#cartTotal").textContent = `${total} ₪`;
+  }
+
+  window.addToCart = function(id) {
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const size = $(`#size-${id}`)?.value || p.sizes[0];
+    const existing = cart.find(i => i.id === id && i.size === size);
+    if (existing) existing.qty += 1;
+    else cart.push({ id: p.id, title: p.title, price: p.price, size, qty: 1 });
+    renderCart();
+    toast("تمت الإضافة إلى السلة ✓");
+  };
+
+  window.removeFromCart = function(idx) {
+    cart.splice(idx, 1);
+    renderCart();
+  };
+
+  function buildOrderMessage() {
+    if (!cart.length) {
+      toast("أضيفي منتجاً واحداً على الأقل للسلة.");
+      return null;
+    }
+    const name = ($("#customerName").value || "").trim() || "غير محدد";
+    const address = ($("#customerAddress").value || "").trim() || "غير محدد";
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    const lines = cart.map(i => `- ${i.title} (المقاس: ${i.size} | الكمية: ${i.qty}) = ${i.price * i.qty} ₪`).join("\n");
+    return `مرحباً Shahd Store، أرغب بطلب:\n${lines}\n\nالإجمالي: ${total} ₪\nالاسم: ${name}\nالعنوان: ${address}`;
+  }
+
+  function toggleDrawer(open) {
+    $("#cartDrawer").classList.toggle("open", open);
+    $("#drawerBackdrop").classList.toggle("open", open);
+  }
+
+  $("#openCartBtn").addEventListener("click", () => toggleDrawer(true));
+  $("#closeCartBtn").addEventListener("click", () => toggleDrawer(false));
+  $("#drawerBackdrop").addEventListener("click", () => toggleDrawer(false));
+
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      renderProducts();
+    });
+  });
+
+  $("#orderIgBtn").addEventListener("click", async () => {
+    const msg = buildOrderMessage();
+    if (!msg) return;
+    try { await navigator.clipboard.writeText(msg); } catch (_) {}
+    toast("تم نسخ الطلب! ألصقيه في رسالة الدايركت.");
+    setTimeout(() => window.open(INSTAGRAM_URL, "_blank", "noopener"), 700);
+  });
+
+  $("#orderWaBtn").addEventListener("click", () => {
+    const msg = buildOrderMessage();
+    if (!msg) return;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
